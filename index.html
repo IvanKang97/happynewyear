@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>종교별 동기부여 문구 생성기</title>
+<meta name="claude:search" content="2027년 새해 문구를 캐주얼 게임처럼 뽑는 모바일 웹 프로토타입입니다. 시작 화면에서 등을 켜 범위(기독교·불교·천주교·종교 없음)를 고르면 스페인의 포도 열두 알, 한국의 제야의 종 같은 여러 나라 새해 풍습 가운데 하나가 무작위 놀이로 나오고, 마치면 쪽지 다섯 장 중 한 장을 뽑습니다. 기독교는 운세가 아니라 올 한 해 묵상의 말씀 뽑기로 진행하며 개역한글판 성경 구절 120여 개가 들어 있습니다. 뽑은 쪽지는 출처와 함께 쪽지함에 모이고 이미지로 저장하거나 공유할 수 있습니다. 운영자 화면에서는 문구와 출처를 등록하고 검토합니다. 말씀 뽑기, 송구영신, 새해 문구 카드, 미니게임.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Jua&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="#draw" data-act="back-pick" aria-label="처음 화면으로">
+      <span class="sealmark" aria-hidden="true">글</span>
+      <span>문구 뽑기</span>
+    </a>
+    <nav aria-label="주요 화면">
+      <a href="#draw" data-nav="draw">뽑기</a>
+      <a href="#collection" data-nav="collection">쪽지함</a>
+      <a href="#browse" data-nav="browse">찾기</a>
+    </nav>
+    <claude-share></claude-share>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="foot">
+    <span>종교별 동기부여 문구 생성기 · 프로토타입</span>
+    <a href="#operator">운영자 화면</a>
+  </footer>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="quotes.js"></script>
+<script src="games.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
