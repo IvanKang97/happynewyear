@@ -388,7 +388,7 @@
     '<ellipse class="shine" cx="20" cy="32" rx="4" ry="8"/><rect class="cap" x="20" y="67" width="18" height="6" rx="2"/><path class="tas" d="M29 73v10"/></svg>';
   function pickNote() {
     var n = S.rels.length ? pool().length : 0;
-    return !S.rels.length ? '등을 하나 이상 켜 주세요' : !n ? '이 조건에 맞는 쪽지가 없어요. 글 종류를 전체로 바꿔 보세요'
+    return !S.rels.length ? '등을 하나 켜 주세요' : !n ? '이 조건에 맞는 쪽지가 없어요. 글 종류를 전체로 바꿔 보세요'
       : faithOnly() ? '말씀 ' + n + '장이 준비되어 있어요' : '쪽지 ' + n + '장이 기다려요';
   }
   function logoHtml() {
@@ -413,7 +413,7 @@
       '<div class="logo" id="logo">' + logoHtml() + '</div>' +
       '<svg class="title-art stage done" viewBox="0 0 300 120" aria-hidden="true">' + (window.NEW_YEAR_TITLE || '') + '</svg>' +
       '<p class="ask">어느 등을 켤까요?</p>' +
-      '<div class="lanterns" role="group" aria-label="뽑을 범위, 여러 개 선택">' + Object.keys(REL).map(function (k) {
+      '<div class="lanterns" role="group" aria-label="뽑을 범위, 하나 선택">' + Object.keys(REL).map(function (k) {
         return '<button type="button" class="lantern" style="--c:' + LANTERN[k] + '" data-act="rel" data-v="' + k + '" aria-pressed="' + (S.rels.indexOf(k) >= 0) + '">' + LANTERN_SVG + '<span>' + REL[k] + '</span></button>';
       }).join('') + '</div>' +
       '<button type="button" class="go" id="go" data-act="to-box"' + (ok ? '' : ' disabled') + '>시작</button>' +
@@ -730,7 +730,7 @@
 
   var ACT = {
     rel: function (v) {
-      var i = S.rels.indexOf(v); if (i >= 0) S.rels.splice(i, 1); else S.rels.push(v);
+      S.rels = [v];   // 등은 한 번에 하나만 켠다
       S.types = S.types.filter(function (t) { return pool({ types: [t] }).length; });
       savePref(); if (!syncTitle()) render();
       if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
@@ -841,6 +841,9 @@
         if (nullable ? (saved[k] === null || typeof saved[k] === 'string') : (saved[k] !== null && typeof saved[k] === typeof S[k])) S[k] = saved[k];
       });
       if (S.picked >= 0 && S.step === 'slips') S.picked = -1;
+    }
+    S.rels = S.rels.slice(0, 1);   // 예전에 여러 개를 켜 둔 기록이 있어도 하나만 남긴다
+    if (saved && typeof saved === 'object') {
       if (S.step === 'box' && (!S.game || S.taps >= gameById(S.game).n)) { S.taps = 0; if (!S.game) S.step = 'pick'; }
     }
     render();
